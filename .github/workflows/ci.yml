@@ -1,0 +1,39 @@
+name: Tarefa 01
+run-name: Autor - ${{github.actor}}
+on: push
+jobs:
+  teste:
+    name: 1. Testes
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1.1 checkout
+        uses: actions/checkout@v5
+      - run: echo "Rodando em um ${{runner.os}} servidor"
+      - name: 1.2 setup node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 1.3 install dependences
+        run: echo "npm ci"
+      - name: 1.4 run test
+        run: echo "runnign tests...."
+      - name: 1.5 status
+        run: echo "Status - ${{job.status}}"
+  build:
+    name: 2. Build
+    runs-on: ubuntu-latest
+    needs: teste
+    steps:
+      - name: 2.1 build
+        run: echo "npm run build"
+      - name: 2.2 status
+        run: echo "Ststus - ${{job.status}}"
+  deploy:
+    name: 3. Deploy
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: 3.1 deploy
+        run: echo "npm run deploy"
+      - name: 3.2 status
+        run: echo "Ststus - ${{job.status}}"
